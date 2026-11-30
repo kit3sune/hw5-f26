@@ -87,7 +87,7 @@ window.addEventListener("DOMContentLoaded", function() {
 		slider.oninput = function() {
 			video.volume = this.value / 100;
 			output.innerHTML = this.value;
-			console.log("volume was changed to", this.value);
+			console.log("volume was changed to", this.value%);
 		}
 
 	});
