@@ -19,12 +19,12 @@ window.addEventListener("DOMContentLoaded", function() {
 	var slider = document.getElementById("slider");
 	var output = document.getElementById("volume");
 
-	video.volume = slider.value / 100;
-	output.innerHTML = slider.value + "%";
 
 	document.querySelector("#play").addEventListener("click", function() {
 		console.log("Play Video");
 		video.play();
+		video.volume = slider.value / 100;
+		output.innerHTML = slider.value + "%";
 	});
 
 	document.querySelector("#pause").addEventListener("click", function() {
