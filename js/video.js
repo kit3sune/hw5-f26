@@ -18,8 +18,10 @@ window.addEventListener("DOMContentLoaded", function() {
 
 	var slider = document.getElementById("slider");
 	var output = document.getElementById("volume");
-	output.innerHTML = slider.value;
-	
+
+	video.volume = slider.value / 100;
+	output.innerHTML = slider.value + "%";
+
 	document.querySelector("#play").addEventListener("click", function() {
 		console.log("Play Video");
 		video.play();
@@ -82,14 +84,14 @@ window.addEventListener("DOMContentLoaded", function() {
 
 	});
 
+	/* i had to get some help for this, i first made sure to divide the percent and the put the percent symbol */
+	function setVolume() {
+		video.volume = slider.value / 100;
+		output.innerHTML = slider.value + "%";
+		console.log("volume was changed to", slider.value);
+	}
 
-	document.querySelector("#slider").addEventListener("click", function() {
-		slider.oninput = function() {
-			video.volume = this.value / 100;
-			output.innerHTML = this.value;
-			console.log("volume was changed to", this.value%);
-		}
-
-	});
+	slider.addEventListener("input", setVolume);
+	slider.addEventListener("change", setVolume);
 });
 
