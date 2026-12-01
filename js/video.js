@@ -1,4 +1,4 @@
-// sources include: https://www.w3schools.com/tags/av_met_autoplay.asp, https://www.w3schools.com/tags/av_met_loop.asp, https://www.w3schools.com/tags/av_met_currenttime.asp, https://www.w3schools.com/tags/av_met_play.asp, https://www.w3schools.com/tags/av_met_pause.asp
+// sources include: https://www.w3schools.com/tags/av_met_autoplay.asp, https://www.w3schools.com/tags/av_met_loop.asp, https://www.w3schools.com/tags/av_met_currenttime.asp, https://www.w3schools.com/tags/av_met_play.asp, https://www.w3schools.com/tags/av_met_pause.asp, https://www.w3schools.com/howto/howto_js_rangeslider.asp
 // also looked at https://davidwalsh.name/video-playback-speed for the speed and https://stackoverflow.com/questions/33060291/video-mute-unmute-button-javascript for the mute and unmute, i asked for help from my friend natalie as well since she has some js experince
 // i watched this video too for some help with the tv modes https://www.youtube.com/watch?v=mWWMq11wIW4&t=70s
 
@@ -20,12 +20,14 @@ window.addEventListener("DOMContentLoaded", function() {
 	var output = document.getElementById("volume");
 
 
+
 	document.querySelector("#play").addEventListener("click", function() {
 		console.log("Play Video");
 		video.play();
 		video.volume = slider.value / 100;
 		output.innerHTML = slider.value + "%";
 	});
+	
 
 	document.querySelector("#pause").addEventListener("click", function() {
 		console.log("Paused Video");
@@ -72,7 +74,6 @@ window.addEventListener("DOMContentLoaded", function() {
 	
 	});
 
-
 	
 	document.querySelector("#vintage").addEventListener("click", function() {
 		video.classList.add("oldSchool");
@@ -84,14 +85,11 @@ window.addEventListener("DOMContentLoaded", function() {
 
 	});
 
-	/* i had to get some help for this, i first made sure to divide the percent and the put the percent symbol */
-	function setVolume() {
-		video.volume = slider.value / 100;
+	slider.oninput = function() {
+  		video.volume = slider.value / 100;
 		output.innerHTML = slider.value + "%";
 		console.log("volume was changed to", slider.value);
 	}
 
-	slider.addEventListener("input", setVolume);
-	slider.addEventListener("change", setVolume);
 });
 
